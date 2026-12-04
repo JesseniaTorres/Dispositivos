@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Dispositivos</string>
+    <string name="titulo">Dispositivos</string>
+    <string name="titulo_dispositivos">Dispositivos (%1$d)</string>
+    <string name="ver_cuadricula">Cuadrícula</string>
+    <string name="ver_lista">Lista</string>
+    <string name="pista_nuevo">Nuevo dispositivo…</string>
+    <string name="agregar">Agregar</string>
+    <string name="descripcion_nueva">Agregado por ti</string>
+    <string name="detalle_titulo">Detalle</string>
+    <string name="quitar">Quitar</string>
+    <string name="destacado">Destacado</string>
 </resources>

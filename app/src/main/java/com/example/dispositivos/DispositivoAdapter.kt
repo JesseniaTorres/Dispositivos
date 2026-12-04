@@ -1,45 +1,41 @@
 package com.example.dispositivos
 
-import android.content.Context
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 
 class DispositivoAdapter(
-    private val context: Context,
-    private val datos: List<Dispositivo>
-) : BaseAdapter() {
+    private var lista: List<Dispositivo>,
+    private val onClick: (Dispositivo) -> Unit
+) : RecyclerView.Adapter<DispositivoAdapter.ViewHolder>() {
 
-    private class ViewHolder(v: View) {
-        val ivIcono: ImageView = v.findViewById(R.id.ivIcono)
-        val tvNombre: TextView = v.findViewById(R.id.tvNombre)
-        val tvDescripcion: TextView = v.findViewById(R.id.tvDescripcion)
+    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val ivIcono: ImageView = view.findViewById(R.id.ivIcono)
+        val tvNombre: TextView = view.findViewById(R.id.tvNombre)
+        val tvDescripcion: TextView = view.findViewById(R.id.tvDescripcion)
     }
 
-    override fun getCount() = datos.size
-    override fun getItem(position: Int) = datos[position]
-    override fun getItemId(position: Int) = position.toLong()
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_dispositivo_card, parent, false)
+        return ViewHolder(view)
+    }
 
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val fila: View
-        val holder: ViewHolder
-        if (convertView == null) {
-            Log.d("DispositivoAdapter", "Inflando fila para la posición " + position)
-            fila = LayoutInflater.from(context).inflate(R.layout.item_dispositivo, parent, false)
-            holder = ViewHolder(fila)
-            fila.tag = holder
-        } else {
-            fila = convertView
-            holder = convertView.tag as ViewHolder
-        }
-        val d = datos[position]
-        holder.ivIcono.setImageResource(d.icono)
-        holder.tvNombre.text = d.nombre
-        holder.tvDescripcion.text = d.descripcion
-        return fila
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val item = lista[position]
+        holder.ivIcono.setImageResource(item.icono)
+        holder.tvNombre.text = item.nombre
+        holder.tvDescripcion.text = item.descripcion
+        holder.itemView.setOnClickListener { onClick(item) }
+    }
+
+    override fun getItemCount(): Int = lista.size
+
+    fun actualizarLista(nuevaLista: List<Dispositivo>) {
+        lista = nuevaLista
+        notifyDataSetChanged()
     }
 }

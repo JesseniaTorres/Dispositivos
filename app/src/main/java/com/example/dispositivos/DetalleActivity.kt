@@ -1,25 +1,21 @@
 package com.example.dispositivos
 
 import android.os.Bundle
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 class DetalleActivity : AppCompatActivity() {
-    companion object {
-        const val EXTRA_NOMBRE = "extra_nombre"
-        const val EXTRA_DESCRIPCION = "extra_descripcion"
-        const val EXTRA_ICONO = "extra_icono"
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detalle)
 
-        findViewById<TextView>(R.id.tvNombre).text = intent.getStringExtra(EXTRA_NOMBRE)
-        findViewById<TextView>(R.id.tvDescripcion).text = intent.getStringExtra(EXTRA_DESCRIPCION)
-        findViewById<ImageView>(R.id.ivIcono).setImageResource(intent.getIntExtra(EXTRA_ICONO, 0))
-        findViewById<Button>(R.id.btnVolver).setOnClickListener { finish() }
+        val nombre = intent.getStringExtra("nombre")
+        val descripcion = intent.getStringExtra("descripcion")
+        val icono = intent.getIntExtra("icono", R.drawable.ic_telefono)
+
+        findViewById<TextView>(R.id.tvNombreDetalle).text = nombre
+        findViewById<TextView>(R.id.tvDescripcionDetalle).text = descripcion
+        findViewById<ImageView>(R.id.ivIconoDetalle).setImageResource(icono)
     }
 }
