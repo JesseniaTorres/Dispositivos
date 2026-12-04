@@ -29,6 +29,13 @@ class DispositivoAdapter(
         holder.ivIcono.setImageResource(item.icono)
         holder.tvNombre.text = item.nombre
         holder.tvDescripcion.text = item.descripcion
+        val card = holder.itemView as androidx.cardview.widget.CardView
+        if (position == 0) {
+            // Primera tarjeta destacada
+            card.setCardBackgroundColor(android.graphics.Color.parseColor("#FFF3CD"))
+        } else {
+            card.setCardBackgroundColor(android.graphics.Color.WHITE)
+        }
         holder.itemView.setOnClickListener { onClick(item) }
     }
 
