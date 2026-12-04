@@ -45,6 +45,7 @@ class MainActivity : AppCompatActivity() {
         rv.adapter = adapter
         actualizarTitulo()
 
+        //Commit 2: Filtro por nombre y descripcion
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean = false
             override fun onQueryTextChange(newText: String?): Boolean {
